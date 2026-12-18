@@ -6,3 +6,4 @@ require_once ROOT . '/app/media.php';
 require_once ROOT . '/app/posts.php';
 require_once ROOT . '/app/courses.php';
 require_once ROOT . '/app/albums.php';
+require_once ROOT . '/app/works.php';

@@ -199,6 +199,33 @@ CREATE TABLE post_tags (
   CONSTRAINT fk_pt_tag  FOREIGN KEY (tag_id)  REFERENCES tags(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- ---------- ถูกใจและคอมเมนต์ของผลงานครู ----------
+-- visitor = hash ของรหัสสุ่มในคุกกี้, ip ถูกล้างหลัง 1 วัน (ใช้จำกัดการส่งถี่ๆ)
+CREATE TABLE work_likes (
+  item_id    INT UNSIGNED NOT NULL,
+  visitor    CHAR(64) NOT NULL,
+  ip         VARCHAR(45) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (item_id, visitor),
+  KEY idx_like_visitor (visitor),
+  KEY idx_like_ip (ip, created_at),
+  CONSTRAINT fk_like_item FOREIGN KEY (item_id) REFERENCES portfolio_items(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE work_comments (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  item_id    INT UNSIGNED NOT NULL,
+  name       VARCHAR(60) NOT NULL,
+  body       TEXT NOT NULL,
+  status     ENUM('pending','published','hidden') NOT NULL DEFAULT 'pending',
+  ip         VARCHAR(45) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_comment_list (item_id, status, id),
+  KEY idx_comment_status (status),
+  KEY idx_comment_ip (ip, created_at),
+  CONSTRAINT fk_comment_item FOREIGN KEY (item_id) REFERENCES portfolio_items(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- ---------- ผลงานนักศึกษา / บรรยากาศ / รีวิว ----------
 -- เผยแพร่ไม่ได้จนกว่าจะยืนยันว่าได้รับความยินยอม (บังคับที่ฐานข้อมูล)
 CREATE TABLE albums (
@@ -262,7 +289,7 @@ INSERT INTO settings (name, value) VALUES
   ('tagline', 'สอนการประยุกต์ AI การพัฒนาเว็บไซต์ และพาณิชย์อิเล็กทรอนิกส์ ระดับ ปวส.'), ('intro', ''), ('teaching_highlights', '[]'),
   ('bio', ''), ('philosophy', ''), ('portrait_media_id', ''),
   ('lms_base_url', 'https://krusomkhuan.com/lms'),
-  ('current_academic_year', '2569'), ('current_term', '2');
+  ('current_academic_year', '2569'), ('current_term', '2'), ('db_version', '2');
 
 INSERT INTO social_links (platform, sort_order) VALUES
   ('line', 1), ('facebook', 2), ('youtube', 3), ('tiktok', 4);
@@ -273,7 +300,8 @@ INSERT INTO portfolio_categories (name, slug, layout, sort_order) VALUES
   ('ผลงานวิชาการ', 'academic', 'list', 3),
   ('รางวัล', 'awards', 'certificate', 4),
   ('เกียรติบัตรและการอบรม', 'certificates', 'certificate', 5),
-  ('วิทยากร', 'speaker', 'list', 6);
+  ('วิทยากร', 'speaker', 'list', 6),
+  ('ผลงานแต่งตำราเรียน', 'textbooks', 'certificate', 7);
 
 -- รหัสอ้างอิงตรงกับรายวิชาที่เผยแพร่ใน LMS ระดับและหน่วยกิตจากตารางสอน 2/2569
 INSERT INTO courses (lms_course_id, code, title, slug, level, credits, status, sort_order) VALUES

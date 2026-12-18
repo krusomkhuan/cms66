@@ -9,7 +9,7 @@ const UPLOAD_ENTRY = '~^uploads/\d{4}/\d{2}/[A-Za-z0-9_-]+\.(jpg|png|webp|pdf)$~
 function backup_tables(): array
 {
     preg_match_all('/^CREATE TABLE (\w+)/m', file_get_contents(ROOT . '/database/schema.sql'), $m);
-    return $m[1];
+    return defined('INSTALLING') || works_ready() ? $m[1] : array_values(array_diff($m[1], ['work_likes', 'work_comments']));
 }
 function backup_list(): array
 {

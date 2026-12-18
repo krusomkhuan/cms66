@@ -7,6 +7,7 @@ $todo = array_filter([
     setting('portrait_media_id') ? null : ['ใส่รูปถ่ายครู', 'แสดงบนจอในภาพหน้าแรก', 'profile.php'],
     setting('intro') ? null : ['เขียนคำแนะนำตัว', 'ข้อความสั้นๆ ใต้ภาพหน้าแรก', 'profile.php'],
     setting('philosophy') ? null : ['เขียนปรัชญาการสอน', 'แสดงในหน้าเกี่ยวกับครู', 'profile.php'],
+    ($wait = comments_waiting()) ? ["คอมเมนต์รออนุมัติ $wait รายการ", 'จะขึ้นหน้าเว็บเมื่อกดอนุมัติ', 'comments.php?status=pending'] : null,
     $published ? null : ['เผยแพร่ผลงานชิ้นแรก', 'การศึกษา ประสบการณ์ รางวัล หรือวิทยากร', 'portfolio_edit.php'],
     db_value("SELECT 1 FROM posts WHERE status = 'published'") ? null : ['เขียนเรื่องแรกในคลังความรู้', 'บทความ ชีทสรุป หรือวิดีโอ', 'posts.php'],
     setting('lms_synced_at') || setting('lms_base_url') === '' ? null : ['ดึงข้อมูลวิชาจาก Vocational Teacher', 'คำอธิบายและจำนวนบทเรียนของแต่ละวิชา', 'courses.php'],

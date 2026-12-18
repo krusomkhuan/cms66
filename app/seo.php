@@ -38,8 +38,9 @@ function sitemap(): string
 {
     $x = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     $add = function (string $path, ?string $mod = null) use (&$x): void { $x .= '<url><loc>' . htmlspecialchars(abs_url($path), ENT_XML1) . '</loc>' . ($mod ? '<lastmod>' . substr($mod, 0, 10) . '</lastmod>' : '') . "</url>\n"; };
-    foreach (['', 'about', 'courses', 'resources', 'gallery', 'contact', 'privacy', 'install-app'] as $p) $add($p);
+    foreach (['', 'about', 'courses', 'resources', 'gallery', 'textbooks', 'contact', 'privacy', 'install-app'] as $p) $add($p);
     foreach (db_all("SELECT slug, updated_at FROM courses WHERE status = 'published' ORDER BY sort_order, id") as $r) $add('courses/' . rawurlencode($r['slug']), $r['updated_at']);
+    foreach (db_all("SELECT p.id, p.updated_at FROM portfolio_items p JOIN portfolio_categories c ON c.id = p.category_id WHERE p.status = 'published' AND c.layout = 'certificate' ORDER BY p.id DESC LIMIT 20000") as $r) $add("works/{$r['id']}", $r['updated_at']);
     foreach (db_all('SELECT p.slug, GREATEST(p.updated_at, p.published_at) AS t FROM posts p WHERE ' . POST_LIVE . ' ORDER BY p.published_at DESC LIMIT 20000') as $r) $add('resources/' . rawurlencode($r['slug']), $r['t']);
     foreach (db_all('SELECT a.slug FROM albums a WHERE ' . ALBUM_LIVE . ' ORDER BY a.id DESC LIMIT 20000') as $r) $add('gallery/' . rawurlencode($r['slug']));
     return $x . '</urlset>';

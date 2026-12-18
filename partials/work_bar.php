@@ -1,0 +1,3 @@
+<?php if (!works_ready()) return; $s = work_stat((int)$r['id']); $to = url('works/' . $r['id']) ?>
+<div class="react"><form method="post" action="<?= $to ?>/like" data-like><button aria-pressed="<?= $s['liked'] ? 'true' : 'false' ?>" aria-label="ถูกใจ <?= e($r['title']) ?>"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5 4 12.6a5 5 0 0 1 7.1-7.1l.9.9.9-.9a5 5 0 0 1 7.1 7.1z"/></svg>ถูกใจ <span aria-live="polite"><?= $s['likes'] ?></span></button></form>
+<a href="<?= $to ?>#comments"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4z"/></svg>คอมเมนต์ <?= $s['comments'] ?></a></div>

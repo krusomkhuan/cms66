@@ -47,3 +47,18 @@ if (appBtn) {
     if (!note.textContent.startsWith('ติดตั้งแล้ว')) note.textContent = 'ถ้ายังไม่ได้ติดตั้ง ทำตามขั้นตอนด้านล่างได้';
   });
 }
+
+// ถูกใจโดยไม่โหลดหน้าใหม่ ถ้าปิด JavaScript ฟอร์มจะส่งตามปกติ
+document.querySelectorAll('[data-like]').forEach(form => form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = form.querySelector('button');
+  if (b.disabled) return;
+  b.disabled = true;
+  try {
+    const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' } });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    b.setAttribute('aria-pressed', d.liked); b.querySelector('span').textContent = d.likes;
+  } catch (x) { alert('กดถูกใจไม่สำเร็จ กรุณาลองใหม่ภายหลัง'); }
+  b.disabled = false;
+}));

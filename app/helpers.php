@@ -4,6 +4,7 @@ declare(strict_types=1);
 const TH_MONTHS = [1 => 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 const AWARD_LEVELS = ['none' => 'ไม่ระบุ', 'institution' => 'ระดับสถานศึกษา', 'province' => 'ระดับจังหวัด', 'region' => 'ระดับภาค', 'national' => 'ระดับชาติ', 'international' => 'ระดับนานาชาติ'];
 const PLATFORMS = ['line' => 'LINE', 'facebook' => 'Facebook', 'youtube' => 'YouTube', 'tiktok' => 'TikTok'];
+const TEXTBOOK_CAT = 'textbooks'; // slug ของหมวดผลงานที่แสดงในหน้า /textbooks แทนหน้าเกี่ยวกับครู
 
 function e(mixed $s): string { return htmlspecialchars((string)($s ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function url(string $path = ''): string { return BASE . '/' . ltrim($path, '/'); }

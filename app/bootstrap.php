@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 const ROOT = __DIR__ . '/..';
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 date_default_timezone_set('Asia/Bangkok'); // php.ini ของ XAMPP ตั้งเป็น Europe/Berlin
 mb_internal_encoding('UTF-8');
 
@@ -61,4 +61,4 @@ require __DIR__ . '/db.php';
 require __DIR__ . '/helpers.php';
 
 function is_installed(): bool { return is_file(ROOT . '/config/installed.lock'); }
-if (!defined('INSTALLING') && !is_installed()) redirect('install.php');
+if (!defined('INSTALLING')) { if (!is_installed()) redirect('install.php'); db_upgrade(); }

@@ -5,6 +5,7 @@ require ROOT . '/app/media.php';
 require ROOT . '/app/posts.php';
 require ROOT . '/app/courses.php';
 require ROOT . '/app/albums.php';
+require ROOT . '/app/works.php';
 require ROOT . '/app/seo.php';
 
 $path = rawurldecode((string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
@@ -27,6 +28,30 @@ if (preg_match('~^gallery/(.+)$~u', $path, $m)) {
     render('album', [
         'current' => 'gallery', 'title' => $a['title'], 'desc' => mb_strimwidth((string)$a['description'], 0, 160, '…'), 'a' => $a, 'photos' => album_photos((int)$a['id']),
         'cover' => $a['type'] === 'student_work' ? $a['cover'] : null, 'robots' => 'noimageindex, noarchive',
+    ]);
+    exit;
+}
+if (preg_match('~^works/([1-9]\d{0,8})(/like)?$~', $path, $m)) {
+    $r = db_one(WORK_FULL, [(int)$m[1]]);
+    if (!$r) { http_response_code(404); render('404', ['current' => 'about', 'title' => 'ไม่พบผลงานนี้']); exit; }
+    $id = (int)$r['id']; $error = null; $ok = is_post() && works_ready() && same_site_post();
+    if (isset($m[2])) { // ปุ่มถูกใจ
+        $liked = $ok ? toggle_like($id) : null;
+        if (!str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) redirect("works/$id");
+        if ($liked === null) http_response_code($ok ? 429 : 403);
+        header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
+        echo json_encode($liked !== null ? ['likes' => (int)db_value('SELECT COUNT(*) FROM work_likes WHERE item_id = ?', [$id]), 'liked' => $liked] : ['error' => 'rejected']);
+        exit;
+    }
+    if (is_post()) {
+        $error = $ok ? add_comment($id, post('name'), post('body')) : 'ส่งไม่สำเร็จ กรุณารีเฟรชหน้าแล้วลองใหม่';
+        if (!$error) redirect("works/$id?sent=1#comments");
+        http_response_code(422);
+    }
+    render('work', [
+        'current' => $r['cat_slug'] === TEXTBOOK_CAT ? 'textbooks' : 'about', 'title' => $r['title'], 'desc' => mb_strimwidth((string)$r['description'], 0, 160, '…'), 'cover' => $r['image'],
+        'r' => $r, 'error' => $error, 'name' => post('name'), 'body' => post('body'), 'sent' => get('sent') === '1' && !$error,
+        'comments' => !works_ready() ? [] : db_all("SELECT name, body, created_at FROM work_comments WHERE item_id = ? AND status = 'published' ORDER BY id DESC LIMIT 200", [$id]),
     ]);
     exit;
 }
@@ -74,14 +99,21 @@ switch ($path) {
 
     case 'about':
         $q = mb_substr(get('q'), 0, 100); $cat = get('cat');
-        $w = ["p.status = 'published'"]; $p = [];
+        $w = ["p.status = 'published'", 'c.slug <> ?']; $p = [TEXTBOOK_CAT];
         if ($q !== '') $w[] = portfolio_where($q, $p);
         if ($cat !== '') { $w[] = 'c.slug = ?'; $p[] = $cat; }
         $groups = [];
         foreach (db_all('SELECT p.*, c.name AS cat, c.layout, i.path AS image, i.alt_text, f.path AS file FROM portfolio_items p JOIN portfolio_categories c ON c.id = p.category_id LEFT JOIN media i ON i.id = p.image_id LEFT JOIN media f ON f.id = p.file_id WHERE ' . implode(' AND ', $w) . ' ORDER BY c.sort_order, c.id, p.start_date IS NULL, p.is_current DESC, p.start_date DESC, p.id DESC', $p) as $r) $groups[$r['cat']][] = $r;
         render('about', [
             'current' => 'about', 'title' => 'เกี่ยวกับครู', 'q' => $q, 'cat' => $cat, 'groups' => $groups,
-            'cats' => db_all("SELECT c.name, c.slug FROM portfolio_categories c WHERE EXISTS (SELECT 1 FROM portfolio_items p WHERE p.category_id = c.id AND p.status = 'published') ORDER BY c.sort_order, c.id"),
+            'cats' => db_all("SELECT c.name, c.slug FROM portfolio_categories c WHERE c.slug <> ? AND EXISTS (SELECT 1 FROM portfolio_items p WHERE p.category_id = c.id AND p.status = 'published') ORDER BY c.sort_order, c.id", [TEXTBOOK_CAT]),
+        ]);
+        break;
+
+    case 'textbooks':
+        render('textbooks', [
+            'current' => 'textbooks', 'title' => 'ผลงานแต่งตำราเรียน', 'desc' => 'ตำราและหนังสือเรียนที่แต่งหรือเรียบเรียงโดย ' . setting('site_name'),
+            'books' => db_all("SELECT p.*, i.path AS image, i.alt_text, f.path AS file FROM portfolio_items p JOIN portfolio_categories c ON c.id = p.category_id LEFT JOIN media i ON i.id = p.image_id LEFT JOIN media f ON f.id = p.file_id WHERE p.status = 'published' AND c.slug = ? ORDER BY p.start_date IS NULL, p.start_date DESC, p.id DESC", [TEXTBOOK_CAT]),
         ]);
         break;
 
