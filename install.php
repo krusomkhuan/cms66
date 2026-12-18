@@ -61,7 +61,7 @@ if (is_post() && !$fatal && post('action') === 'restore') {
 ?>
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>ติดตั้งเว็บไซต์</title><link rel="stylesheet" href="<?= asset('css/base.css') ?>"><link rel="stylesheet" href="<?= asset('css/admin.css') ?>"><script src="<?= asset('js/password.js') ?>" defer></script></head>
+<title>ติดตั้งเว็บไซต์</title><link rel="icon" type="image/svg+xml" href="<?= asset('favicon.svg') ?>"><link rel="stylesheet" href="<?= asset('css/base.css') ?>"><link rel="stylesheet" href="<?= asset('css/admin.css') ?>"><script src="<?= asset('js/password.js') ?>" defer></script></head>
 <body class="gate"><main><h1>ติดตั้งเว็บไซต์</h1>
 <?php if ($fatal): ?><p class="alert bad" role="alert"><?= e($fatal) ?></p>
 <?php else: ?>

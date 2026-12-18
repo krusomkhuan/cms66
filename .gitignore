@@ -5,3 +5,5 @@ uploads/*
 !uploads/.htaccess
 !storage/sessions/.gitkeep
 storage/backups/
+database/*.sql
+!database/schema.sql

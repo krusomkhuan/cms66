@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 const ROOT = __DIR__ . '/..';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 date_default_timezone_set('Asia/Bangkok'); // php.ini ของ XAMPP ตั้งเป็น Europe/Berlin
 mb_internal_encoding('UTF-8');
 

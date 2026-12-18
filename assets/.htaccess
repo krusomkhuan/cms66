@@ -1,6 +1,6 @@
 # ไฟล์หน้าตาเว็บมีเลขรุ่นต่อท้าย URL จึงให้เบราว์เซอร์จำไว้ได้นาน
 <IfModule mod_headers.c>
-  <FilesMatch "\.(css|js|svg)$">
+  <FilesMatch "\.(css|js|svg|png)$">
     Header set Cache-Control "public, max-age=31536000"
   </FilesMatch>
   <FilesMatch "\.woff2$">

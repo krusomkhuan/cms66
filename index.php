@@ -143,6 +143,20 @@ switch ($path) {
         render('search', ['current' => 'search', 'title' => 'ค้นหา', 'robots' => 'noindex', 'q' => $q, 'posts' => $a, 'works' => $b, 'courses' => $c, 'albums' => $g]);
         break;
 
+    case 'install-app':
+        render('install', ['current' => 'install-app', 'title' => 'ติดตั้งเป็นแอป', 'desc' => 'วิธีเพิ่มเว็บนี้เป็นแอปบนหน้าจอโทรศัพท์ Android และ iPhone']);
+        break;
+
+    case 'app.webmanifest':
+        header('Content-Type: application/manifest+json; charset=utf-8');
+        $icon = fn(string $f, int $n, string $use) => ['src' => asset("icons/$f.png"), 'sizes' => "{$n}x$n", 'type' => 'image/png', 'purpose' => $use];
+        echo json_encode([
+            'id' => url(), 'name' => setting('site_name'), 'short_name' => setting('site_name'), 'description' => setting('tagline'), 'lang' => 'th',
+            'start_url' => url(), 'scope' => url(), 'display' => 'standalone', 'background_color' => '#3b1d5e', 'theme_color' => '#3b1d5e',
+            'icons' => [$icon('icon-192', 192, 'any'), $icon('icon-512', 512, 'any'), $icon('icon-maskable', 512, 'maskable')],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        break;
+
     case 'sitemap.xml':
         header('Content-Type: application/xml; charset=utf-8');
         echo sitemap();

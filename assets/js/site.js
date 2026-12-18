@@ -30,3 +30,20 @@ if (shots.length) {
   view.addEventListener('close', () => shots[at].focus());
   shots.forEach((a, i) => a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); show(i); view.showModal(); }));
 }
+
+// หน้าติดตั้งเป็นแอป: แสดงปุ่มเฉพาะเบราว์เซอร์ที่สั่งติดตั้งได้ เบราว์เซอร์อื่นใช้ขั้นตอนในหน้า
+const appBtn = document.querySelector('[data-app-install]');
+if (appBtn) {
+  const note = document.querySelector('[data-app-note]');
+  let ask = null;
+  const done = () => { appBtn.hidden = true; note.textContent = 'ติดตั้งแล้ว เปิดได้จากไอคอนบนหน้าจอหลัก'; };
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) done();
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; appBtn.hidden = false; note.textContent = 'โทรศัพท์หรือคอมพิวเตอร์เครื่องนี้ติดตั้งได้ทันที'; });
+  addEventListener('appinstalled', done);
+  appBtn.addEventListener('click', async () => {
+    if (!ask) return;
+    const e = ask; ask = null; appBtn.hidden = true;
+    e.prompt(); await e.userChoice;
+    if (!note.textContent.startsWith('ติดตั้งแล้ว')) note.textContent = 'ถ้ายังไม่ได้ติดตั้ง ทำตามขั้นตอนด้านล่างได้';
+  });
+}

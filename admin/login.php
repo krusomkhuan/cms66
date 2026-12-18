@@ -10,7 +10,7 @@ if (is_post()) {
 }
 ?><!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>เข้าสู่ระบบหลังบ้าน</title>
-<link rel="stylesheet" href="<?= asset('css/base.css') ?>"><link rel="stylesheet" href="<?= asset('css/admin.css') ?>"><script src="<?= asset('js/password.js') ?>" defer></script></head>
+<link rel="icon" type="image/svg+xml" href="<?= asset('favicon.svg') ?>"><link rel="stylesheet" href="<?= asset('css/base.css') ?>"><link rel="stylesheet" href="<?= asset('css/admin.css') ?>"><script src="<?= asset('js/password.js') ?>" defer></script></head>
 <body class="gate"><main><h1>เข้าสู่ระบบ</h1>
 <?php if ($error): ?><p class="alert bad" role="alert"><?= e($error) ?></p><?php endif ?>
 <?php if ($flash): ?><p class="alert <?= $flash[0] === 'ok' ? '' : 'bad' ?>" role="status"><?= e($flash[1]) ?></p><?php endif ?>
