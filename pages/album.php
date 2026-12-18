@@ -1,0 +1,8 @@
+<section class="band page"><div class="in"><a href="<?= url('gallery') ?>">ผลงานนักศึกษาทั้งหมด</a><h1><?= e($a['title']) ?></h1><p><?= e(implode(' · ', array_filter([ALBUM_TYPES[$a['type']], thai_date($a['event_date'])]))) ?></p></div></section>
+<section class="band"><div class="in album-page"><?php if ($a['description'] || $a['creator_credit'] || $a['project_url'] || $a['course']): ?><div class="about">
+<?php if ($a['description']): ?><p class="pre"><?= e($a['description']) ?></p><?php endif ?>
+<?php if ($a['creator_credit']): ?><p>ผลงานของ <b><?= e($a['creator_credit']) ?></b></p><?php endif ?>
+<?php if ($a['course'] && $a['course_status'] === 'published'): ?><p>จากวิชา <a href="<?= url('courses/' . rawurlencode($a['course_slug'])) ?>"><?= e($a['course']) ?></a></p><?php elseif ($a['course']): ?><p>จากวิชา <?= e($a['course']) ?></p><?php endif ?>
+<?php if ($a['project_url']): ?><div><a class="btn" href="<?= e($a['project_url']) ?>" rel="noopener nofollow">เปิดดูผลงาน</a></div><?php endif ?></div><?php endif ?>
+<div class="shots<?= count($photos) === 1 ? ' one' : '' ?>"><?php foreach ($photos as $i => $p): $alt = $p['caption'] ?: "{$a['title']} ภาพที่ " . ($i + 1); ?><figure><a href="<?= media_url($p['path']) ?>" data-photo="<?= e($p['caption']) ?>"><img<?= $i > 2 ? ' loading="lazy"' : '' ?> src="<?= media_url($p['path'], count($photos) > 1) ?>" alt="<?= e($alt) ?>"></a><?php if ($p['caption']): ?><figcaption><?= e($p['caption']) ?></figcaption><?php endif ?></figure><?php endforeach ?></div>
+<p class="meta">ต้องการให้นำภาพหรือผลงานออก ดู<a href="<?= url('privacy') ?>#remove">วิธีขอถอดภาพ</a></p></div></section>

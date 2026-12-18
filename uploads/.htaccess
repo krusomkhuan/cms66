@@ -1,0 +1,13 @@
+# ไฟล์ในโฟลเดอร์นี้ต้องไม่ถูกรันเป็นโปรแกรม: เปิดได้เฉพาะชนิดที่ระบบอนุญาต
+Options -Indexes -ExecCGI
+Require all denied
+<FilesMatch "^[A-Za-z0-9_-]+\.(jpg|png|webp|pdf)$">
+  Require all granted
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options nosniff
+  Header set Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; object-src 'self'; frame-ancestors 'self'"
+</IfModule>

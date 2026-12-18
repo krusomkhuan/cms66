@@ -1,0 +1,3 @@
+<?php $svg = 'viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+$draw = ['article' => 'M8 12h48v32H28L16 54V44H8zM18 23h28M18 33h18', 'sheet' => 'M14 6h26l12 12v40H14zM40 6v12h12M23 30h20M23 40h20M23 50h12', 'video' => 'M6 14h52v36H6zM27 24l13 8-13 8z'][$r['type']]; ?>
+<span class="art <?= POST_TONES[$r['type']] ?><?= !empty($wide) ? ' wide' : '' ?>"><?php if ($r['cover']): ?><img loading="lazy" src="<?= media_url($r['cover'], empty($wide)) ?>" alt="<?= e($r['alt_text']) ?>"><?php else: ?><svg <?= $svg ?>><path d="<?= $draw ?>"/></svg><?php endif ?></span>

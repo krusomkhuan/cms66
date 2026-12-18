@@ -1,0 +1,2 @@
+<a class="post" href="<?= url('resources/' . rawurlencode($r['slug'])) ?>"><?php $wide = false; require ROOT . '/partials/post_art.php' ?>
+<span><span class="meta"><?= e(implode(' · ', array_filter([POST_TYPES[$r['type']], $r['cat']]))) ?></span><h3><?= e($r['title']) ?></h3><span class="meta"><?= thai_date($r['published_at']) ?><?= $r['type'] === 'article' ? ' · อ่าน ' . reading_minutes($r['body_text']) . ' นาที' : '' ?></span></span></a>

@@ -1,0 +1,8 @@
+<?php $link = lms_link($c); $sum = course_summary($c); ?>
+<section class="band page <?= course_tone((int)$c['id']) ?>"><div class="in"><a href="<?= url('courses') ?>">วิชาที่สอนทั้งหมด</a><h1><?= e($c['title']) ?></h1><p><?= course_facts($c) ?></p><?php if ($link): ?><div class="row"><a class="btn white" href="<?= e($link) ?>">เข้าเรียนใน Vocational Teacher</a></div><?php endif ?></div></section>
+<section class="band"><div class="in detail"><div><?php if ($cover): ?><img class="cover" src="<?= media_url($cover) ?>" alt=""><?php endif ?>
+<?php if ($sum !== ''): ?><p class="pre intro"><?= e($sum) ?></p><?php endif ?>
+<?php if ($c['outline']): ?><h2>เนื้อหาที่จะได้เรียน</h2><div class="prose"><?= body_html($c['outline']) /* ผ่าน clean_html() ตอนบันทึก */ ?></div><?php elseif ($sum === ''): ?><p>รายละเอียดวิชากำลังอยู่ระหว่างจัดทำ</p><?php endif ?></div>
+<?php if ($week): ?><aside class="times"><h2>เวลาเรียน</h2><p class="meta"><?= $term ?></p><dl><?php foreach ($week as $d => $slots) foreach ($slots as $s): ?><div><dt>วัน<?= WEEKDAYS[$d] ?> <?= slot_time($s) ?></dt><dd><?= e(implode(' · ', array_filter([$s['class_group'], $s['room'] !== '' ? "ห้อง {$s['room']}" : '']))) ?></dd></div><?php endforeach ?></dl><a href="<?= url('courses') ?>#week">ดูตารางสอนทั้งสัปดาห์</a></aside><?php endif ?></div></section>
+<?php if ($posts): ?><section class="band wash"><div class="in"><h2>สื่อประกอบวิชานี้</h2><div class="list"><?php foreach ($posts as $r) require ROOT . '/partials/post_row.php' ?></div></div></section><?php endif ?>
+<?php if ($albums): ?><section class="band"><div class="in"><div class="sec"><h2>ผลงานจากวิชานี้</h2></div><div class="g3"><?php foreach ($albums as $a) require ROOT . '/partials/album_card.php' ?></div></div></section><?php endif ?>

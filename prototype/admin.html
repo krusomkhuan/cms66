@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>หลังบ้านครูสมควร</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-size:16px;line-height:1.6;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside{background:var(--plum);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+aside strong{font:700 20px var(--head);padding:0 12px 16px}
+aside a{padding:10px 12px;border-radius:8px;text-decoration:none;font-family:var(--head);font-weight:500}
+aside a:hover{background:var(--plum2)}aside a[aria-current]{background:var(--pollen);color:var(--ink)}
+aside a:last-child{margin-top:auto}
+main{padding:28px clamp(16px,3vw,40px) 60px;outline:0}
+h1{font-size:30px}h2{font-size:21px;margin-bottom:10px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-family:var(--head);font-weight:600;background:var(--wash)}
+th,td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.st{white-space:nowrap}.st::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#a79bb3;margin-right:7px}.st.on::before{background:var(--grass)}
+.act{white-space:nowrap;text-align:right}.act button{min-height:44px;padding:4px 10px;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.act .del{color:#b3211a}
+.home{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px}
+.todo{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.nums{display:flex;flex-wrap:wrap;gap:14px 40px;background:var(--wash);padding:18px 24px;border-radius:10px;margin-bottom:30px}.nums b{font:700 30px/1.2 var(--head);display:block}
+dialog{border:0;border-radius:12px;padding:26px;width:min(620px,calc(100vw - 32px));color:var(--ink)}dialog::backdrop{background:rgb(35 20 51/.6)}
+form{display:grid;gap:14px}form label{display:grid;gap:4px;font-weight:600}form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check{display:flex!important;gap:10px;align-items:center;font-weight:400!important;min-height:44px}.check input{width:20px;height:20px;accent-color:var(--plum)}
+#toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:#fff;border-radius:8px;padding:8px 18px;display:flex;gap:14px;align-items:center}#toast:empty{display:none}#toast button{background:none;border:0;color:var(--pollen);min-height:44px;cursor:pointer;text-decoration:underline}
+@media(max-width:820px){body{display:block}aside{flex-direction:row;overflow-x:auto;padding:10px}aside strong{display:none}aside a{flex:none}.home{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}
+ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}.act{text-align:left}.act button{padding-left:0;padding-right:18px}}
+</style>
+</head>
+<body>
+<aside aria-label="เมนูหลังบ้าน" id="side"></aside>
+<main id="main" tabindex="-1"></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status"></div>
+<script src="data.js?v=3"></script>
+<script>
+{
+const $ = s => document.querySelector(s), main = $('#main'), dlg = $('#dlg');
+const NAV = [['', 'ภาพรวม'], ['profile', 'ประวัติและปรัชญา'], ['portfolio', 'ผลงานและเกียรติบัตร'], ['courses', 'วิชาและตารางสอน'], ['posts', 'คลังความรู้'], ['albums', 'ผลงานนักศึกษา'], ['social', 'ช่องทางติดต่อ']];
+const st = v => `<span class="st ${v ? 'on' : ''}">${v ? 'เผยแพร่' : 'ฉบับร่าง'}</span>`;
+const opt = (list, v) => list.map((l, i) => `<option value="${i}" ${i == v ? 'selected' : ''}>${esc(l)}</option>`).join('');
+const inp = (id, l, v = '', x = '') => `<label for="${id}">${l}<input class="field" id="${id}" name="${id}" value="${esc(v)}" ${x}></label>`;
+const pub = v => `<label class="check"><input type="checkbox" name="status" ${v ? 'checked' : ''}>เผยแพร่บนหน้าเว็บ</label>`;
+
+// ตั้งค่าตารางข้อมูล 3 ชุดที่ใช้หน้าจอจัดการแบบเดียวกัน
+const SETS = {
+  portfolio: { name: 'ผลงานและเกียรติบัตร', one: 'ผลงาน', data: PORTFOLIO, cats: CATS, cat: r => r.cat, cols: ['รายการ', 'หมวด', 'ปี พ.ศ.'],
+    cells: r => [`<b>${esc(r.title)}</b><br>${esc(r.org)}`, CATS[r.cat], r.year], text: r => `${r.title} ${r.org} ${r.year}`, blank: { cat: 4, year: 2569, status: 0 },
+    form: r => inp('title', 'ชื่อรายการ', r.title, 'required') + inp('org', 'หน่วยงาน', r.org) + `<div class="two"><label for="cat">หมวด<select class="field" id="cat" name="cat">${opt(CATS, r.cat)}</select></label>${inp('year', 'ปี พ.ศ.', r.year, 'type="number" min="2500" max="2600" required')}</div><label for="file">ไฟล์เกียรติบัตร (JPG, PNG, PDF)<input class="field" type="file" id="file" accept=".jpg,.jpeg,.png,.pdf"></label>` + pub(r.status),
+    read: f => ({ title: f.title.value.trim(), org: f.org.value.trim(), cat: +f.cat.value, year: +f.year.value }) },
+  posts: { name: 'คลังความรู้', one: 'สื่อ', data: POSTS, cats: Object.values(TYPES), cat: r => Object.keys(TYPES).indexOf(r.type), cols: ['ชื่อเรื่อง', 'ชนิด', 'วันที่'],
+    cells: r => [`<b>${esc(r.title)}</b><br>${esc(r.topic)}`, TYPES[r.type], esc(r.date)], text: r => `${r.title} ${r.topic}`, blank: { type: 'article', status: 0 },
+    form: r => inp('title', 'ชื่อเรื่อง', r.title, 'required') + `<div class="two"><label for="cat">ชนิด<select class="field" id="cat" name="cat">${opt(Object.values(TYPES), Object.keys(TYPES).indexOf(r.type))}</select></label>${inp('topic', 'หัวข้อ', r.topic)}</div><label for="excerpt">เนื้อหา<textarea class="field" id="excerpt" name="excerpt" rows="5">${esc(r.excerpt)}</textarea></label>` + pub(r.status),
+    read: f => ({ title: f.title.value.trim(), topic: f.topic.value.trim(), type: Object.keys(TYPES)[f.cat.value], excerpt: f.excerpt.value }) },
+  albums: { name: 'ผลงานนักศึกษา', one: 'อัลบั้ม', data: ALBUMS, cats: ['ผลงานนักศึกษา', 'บรรยากาศการเรียน'], cat: r => r.kind[0] === 'ผ' ? 0 : 1, cols: ['อัลบั้ม', 'ประเภท', 'ความยินยอม'],
+    cells: r => [`<b>${esc(r.title)}</b><br>${esc(COURSES[r.course].title)}`, r.kind, r.consent ? 'ยืนยันแล้ว' : 'ยังไม่ยืนยัน'], text: r => r.title, blank: { kind: 'ผลงานนักศึกษา', course: 0, consent: 0, status: 0 },
+    form: r => inp('title', 'ชื่ออัลบั้ม', r.title, 'required') + `<div class="two"><label for="cat">ประเภท<select class="field" id="cat" name="cat">${opt(['ผลงานนักศึกษา', 'บรรยากาศการเรียน'], r.kind[0] === 'ผ' ? 0 : 1)}</select></label><label for="course">วิชา<select class="field" id="course" name="course">${opt(COURSES.map(c => c.title), r.course)}</select></label></div><label class="check"><input type="checkbox" name="consent" ${r.consent ? 'checked' : ''}>ได้รับความยินยอมจากผู้ที่อยู่ในภาพและเจ้าของผลงานแล้ว</label>` + pub(r.status),
+    read: f => ({ title: f.title.value.trim(), kind: ['ผลงานนักศึกษา', 'บรรยากาศการเรียน'][f.cat.value], course: +f.course.value, consent: +f.consent.checked }),
+    check: r => r.status && !r.consent ? 'ต้องยืนยันความยินยอมก่อนเผยแพร่ หรือบันทึกเป็นฉบับร่าง' : '' },
+};
+let timer;
+function toast(msg, undo) { const t = $('#toast'); clearTimeout(timer); t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button>เลิกทำ</button>' : ''}`; if (undo) t.querySelector('button').onclick = () => { undo(); t.innerHTML = ''; }; timer = setTimeout(() => t.innerHTML = '', 7000); }
+
+function list(key) {
+  const s = SETS[key];
+  main.innerHTML = `<div class="bar"><h1>${s.name}</h1><button class="btn" id="add">เพิ่ม${s.one}</button></div>
+  <div class="tools"><input class="field" id="q" type="search" placeholder="ค้นหา" aria-label="ค้นหา"><select class="field" id="fc" aria-label="กรองตามหมวด"><option value="">ทุกหมวด</option>${opt(s.cats)}</select><select class="field" id="fs" aria-label="กรองตามสถานะ"><option value="">ทุกสถานะ</option><option value="1">เผยแพร่</option><option value="0">ฉบับร่าง</option></select></div>
+  <table><thead><tr>${s.cols.map(c => `<th>${c}</th>`).join('')}<th>สถานะ</th><th><span class="sr">จัดการ</span></th></tr></thead><tbody id="tb"></tbody></table>`;
+  const draw = () => { const q = $('#q').value.trim().toLowerCase(), c = $('#fc').value, f = $('#fs').value;
+    $('#tb').innerHTML = s.data.filter(r => s.text(r).toLowerCase().includes(q) && (c === '' || s.cat(r) == c) && (f === '' || r.status == f))
+      .map(r => `<tr>${s.cells(r).map(x => `<td>${x}</td>`).join('')}<td>${st(r.status)}</td><td class="act"><button data-e="${r.id}" aria-label="แก้ไข ${esc(r.title)}">แก้ไข</button><button class="del" data-d="${r.id}" aria-label="ลบ ${esc(r.title)}">ลบ</button></td></tr>`).join('') || '<tr><td colspan="5">ไม่พบรายการ</td></tr>'; };
+  $('#q').oninput = $('#fc').onchange = $('#fs').onchange = draw;
+  $('#add').onclick = () => edit(s, null, draw);
+  $('#tb').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    const i = s.data.findIndex(r => r.id == (b.dataset.e ?? b.dataset.d)), r = s.data[i];
+    if (b.dataset.e) return edit(s, r, draw);
+    s.data.splice(i, 1); draw(); toast(`ลบ “${r.title}” แล้ว`, () => { s.data.splice(i, 0, r); if ($('#tb')) route(); }); };
+  draw();
+}
+function edit(s, r, done) {
+  dlg.innerHTML = `<h2 id="dt">${r ? 'แก้ไข' : 'เพิ่ม'}${s.one}</h2><form id="f">${s.form(r ?? s.blank)}<p id="err" role="alert" style="color:#b3211a"></p><div class="row"><button class="btn">บันทึก</button><button type="button" class="btn line" id="no">ยกเลิก</button></div></form>`;
+  $('#no').onclick = () => dlg.close();
+  $('#f').onsubmit = e => { e.preventDefault(); const f = e.target, v = { ...s.read(f), status: +f.status.checked }, bad = s.check?.(v);
+    if (bad) return $('#err').textContent = bad;
+    if (r) Object.assign(r, v); else s.data.unshift({ id: Math.max(0, ...s.data.map(x => x.id)) + 1, date: 'วันนี้', tone: 'plum', ...v });
+    dlg.close(); done(); toast('บันทึกแล้ว'); };
+  dlg.showModal();
+}
+const VIEW = {
+  '': () => { const d = k => SETS[k].data.filter(r => !r.status).map(r => [k, r]);
+    main.innerHTML = `<div class="bar"><h1>ภาพรวม</h1><a class="btn" href="#/posts">จัดการคลังความรู้</a></div><div class="nums">${Object.values(SETS).map(s => `<div><b>${s.data.filter(r => r.status).length}</b>${s.name}ที่เผยแพร่</div>`).join('')}</div>
+    <div class="home"><section><h2>รอทำต่อ</h2>${[...d('posts'), ...d('portfolio'), ...d('albums')].map(([k, r]) => `<div class="todo"><div><b>${esc(r.title)}</b><br>${k === 'albums' && !r.consent ? 'รอยืนยันความยินยอม' : 'ฉบับร่าง'}</div><a href="#/${k}">เปิดรายการ</a></div>`).join('')}</section>
+    <section><h2>การเชื่อม Vocational Teacher</h2>${COURSES.map(c => `<div class="todo"><div>${esc(c.title)}</div><span class="st on">เชื่อมแล้ว</span></div>`).join('')}</section></div>`; },
+  profile: () => { main.innerHTML = `<div class="bar"><h1>ประวัติและปรัชญา</h1></div><form class="save" style="max-width:720px">${inp('nm', 'ชื่อที่แสดง', 'ครูสมควร สากำ', 'required')}${inp('tg', 'คำแนะนำตัวสั้นๆ', 'สอนนักศึกษาอาชีวะให้ใช้ AI สร้างเว็บไซต์ และเปิดร้านค้าออนไลน์ได้ด้วยตัวเอง')}<label for="pt">รูปถ่าย<input class="field" type="file" id="pt" accept="image/*"></label><label for="ph">ปรัชญาการสอน<textarea class="field" id="ph" rows="5"></textarea></label><div><button class="btn">บันทึก</button></div></form>`; },
+  courses: () => { main.innerHTML = `<div class="bar"><h1>วิชาและตารางสอน</h1><button class="btn" id="sync">ดึงรายวิชาจาก LMS</button></div><table><thead><tr><th>วิชา</th><th>รหัส LMS</th><th>เวลาเรียน ภาคเรียนที่ ${TERM}</th></tr></thead><tbody>${COURSES.map((c, i) => `<tr><td><b>${esc(c.title)}</b><br>${c.code}</td><td><a href="${LMS}course.php?id=${c.lms}">เปิดวิชา ${c.lms}</a></td><td>${SCHEDULE.filter(s => s.c === i).map(s => `${DAYS[s.day]} ${s.time} ${s.room} ${s.group}`).join('<br>')}</td></tr>`).join('')}</tbody></table><h2 style="margin-top:32px">กิจกรรมอื่นในตาราง</h2>${SCHEDULE.filter(s => s.title).map(s => `<div class="todo"><div><b>${esc(s.title)}</b><br>${DAYS[s.day]} ${s.time} ${s.room} ${s.group}</div><span class="st ${s.hidden ? '' : 'on'}">${s.hidden ? 'ซ่อนจากหน้าเว็บ' : 'แสดงบนหน้าเว็บ'}</span></div>`).join('')}`;
+    $('#sync').onclick = () => toast('ต้นแบบนี้ยังไม่ดึงข้อมูลจริง'); },
+  social: () => { main.innerHTML = `<div class="bar"><h1>ช่องทางติดต่อ</h1></div><form class="save" style="max-width:720px">${SOCIAL.map((s, i) => inp('s' + i, s.name, '', 'type="url" placeholder="https://"')).join('')}<p>ช่องทางที่เว้นว่างจะไม่แสดงบนหน้าเว็บ</p><div><button class="btn">บันทึก</button></div></form>`; },
+};
+function route(e) {
+  const v = location.hash.replace(/^#\/?/, '');
+  $('#side').innerHTML = '<strong>หลังบ้าน</strong>' + NAV.map(([k, l]) => `<a href="#/${k}" ${k === v ? 'aria-current="page"' : ''}>${l}</a>`).join('') + '<a href="index.html">ดูหน้าเว็บ</a>';
+  SETS[v] ? list(v) : (VIEW[v] ?? VIEW[''])();
+  main.querySelector('form.save')?.addEventListener('submit', ev => { ev.preventDefault(); toast('ต้นแบบนี้ยังไม่บันทึกข้อมูลจริง'); });
+  if (e?.type) main.focus({ preventScroll: true });
+}
+addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>

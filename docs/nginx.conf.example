@@ -1,0 +1,23 @@
+# ใช้เฉพาะเซิร์ฟเวอร์ที่ nginx รัน PHP เองโดยไม่มี Apache อยู่ด้านหลัง (กรณีนั้น .htaccess จะไม่ทำงาน)
+# วางใน server { ... } ของโดเมน ก่อน location ที่รัน PHP แล้วให้ผู้ดูแลตรวจด้วย nginx -t
+# ตัวอย่างนี้สำหรับเว็บที่ติดตั้งที่ root ของโดเมน โดยมี LMS อยู่ที่ /lms/
+# หลังตั้งค่าแล้วให้กด "ทดสอบการป้องกันไฟล์" ในหลังบ้าน > ตรวจความพร้อม
+
+location ~* ^/(app|config|database|docs|pages|partials|storage|prototype)(/|$) { return 403; }
+location ~* ^/[^/]+\.(md|sql|log|lock|bak|zip)$ { return 403; }
+location ~ ^/\.(?!well-known) { return 403; }
+
+# ไฟล์อัปโหลด: เปิดได้เฉพาะภาพและ PDF ไม่มีการรัน PHP
+location ^~ /uploads/ {
+    location ~ ^/uploads/\d+/\d+/[A-Za-z0-9_-]+\.(jpg|png|webp|pdf)$ {
+        add_header X-Content-Type-Options nosniff always;
+        add_header Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; object-src 'self'; frame-ancestors 'self'" always;
+        try_files $uri =404;
+    }
+    return 403;
+}
+
+# URL สั้นของหน้าบ้าน ถ้ามี location / อยู่แล้วให้แก้ของเดิมแทนการเพิ่มซ้ำ
+location / { try_files $uri $uri/ /index.php?$query_string; }
+
+client_max_body_size 40m;

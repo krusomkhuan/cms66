@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+
+function db(): mysqli
+{
+    static $db = null;
+    if ($db) return $db;
+    $c = $GLOBALS['config'];
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+    $db = new mysqli($c['db_host'], $c['db_user'], $c['db_pass'], $c['db_name'], (int)$c['db_port']);
+    $db->set_charset('utf8mb4');
+    $db->query("SET time_zone = '+07:00', sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_DATE,NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO'");
+    return $db;
+}
+function db_stmt(string $sql, array $p = []): mysqli_stmt
+{
+    $s = db()->prepare($sql);
+    $s->execute($p ? array_values($p) : null);
+    return $s;
+}
+function db_all(string $sql, array $p = []): array { return db_stmt($sql, $p)->get_result()->fetch_all(MYSQLI_ASSOC); }
+function db_one(string $sql, array $p = []): ?array { return db_stmt($sql, $p)->get_result()->fetch_assoc() ?: null; }
+function db_value(string $sql, array $p = []): mixed { $r = db_stmt($sql, $p)->get_result()->fetch_row(); return $r ? $r[0] : null; }
+function db_exec(string $sql, array $p = []): int { return (int)db_stmt($sql, $p)->affected_rows; }
+
+// ชื่อตารางและคอลัมน์มาจากโค้ดเท่านั้น ห้ามส่งค่าจากผู้ใช้
+function db_insert(string $table, array $row): int
+{
+    db_stmt("INSERT INTO `$table` (`" . implode('`,`', array_keys($row)) . '`) VALUES (' . implode(',', array_fill(0, count($row), '?')) . ')', $row);
+    return (int)db()->insert_id;
+}
+function db_update(string $table, int $id, array $row): void
+{
+    db_stmt("UPDATE `$table` SET " . implode(',', array_map(fn($k) => "`$k` = ?", array_keys($row))) . ' WHERE id = ?', [...array_values($row), $id]);
+}
+function db_like(string $q): string { return '%' . addcslashes($q, '%_\\') . '%'; }

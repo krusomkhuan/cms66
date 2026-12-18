@@ -1,0 +1,1 @@
+<figure class="review"><blockquote class="pre"><?= e($t['quote']) ?></blockquote><figcaption><b><?= e($t['reviewer_name']) ?></b><br><?= e(implode(' · ', array_filter([REVIEWER_TYPES[$t['reviewer_type']], $t['detail']]))) ?></figcaption></figure>

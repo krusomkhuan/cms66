@@ -1,0 +1,3 @@
+<section class="band page"><div class="in"><h1>วิชาที่สอน</h1><p>ดูเนื้อหาและเวลาเรียนที่นี่ แล้วเข้าเรียน ส่งงาน และดูความก้าวหน้าใน Vocational Teacher</p></div></section>
+<section class="band"><div class="in"><?php if ($courses): ?><div class="g3"><?php foreach ($courses as $c) require ROOT . '/partials/course_card.php' ?></div><?php else: ?><p>รายวิชากำลังอยู่ระหว่างจัดทำ</p><?php endif ?></div></section>
+<?php if ($week): ?><section class="band wash" id="week"><div class="in"><div class="sec"><h2>ตารางสอนประจำสัปดาห์</h2><span class="meta"><?= $term ?></span></div><?php require ROOT . '/partials/week.php' ?></div></section><?php endif ?>

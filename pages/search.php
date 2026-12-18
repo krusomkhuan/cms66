@@ -1,0 +1,8 @@
+<section class="band page"><div class="in"><h1>ค้นหา</h1><form class="find" method="get" action="<?= url('search') ?>" role="search"><label class="sr" for="q">คำค้น</label><input class="field" id="q" type="search" name="q" maxlength="100" value="<?= e($q) ?>" placeholder="ค้นหาบทความ ผลงาน หรือวิชา"<?= $q === '' ? ' autofocus' : '' ?>><button class="btn sun">ค้นหา</button></form></div></section>
+<?php if ($q !== ''): ?><section class="band"><div class="in">
+<?php if (!$posts && !$works && !$courses && !$albums): ?><p>ไม่พบ “<?= e($q) ?>” ลองใช้คำที่สั้นลง</p><?php endif ?>
+<?php if ($posts): ?><div class="group"><h2>คลังความรู้</h2><div class="list"><?php foreach ($posts as $r) require ROOT . '/partials/post_row.php' ?></div></div><?php endif ?>
+<?php if ($courses): ?><div class="group"><h2>วิชาที่สอน</h2><?php foreach ($courses as $c): ?><article class="item"><b><?= e($c['code']) ?></b><h3><a href="<?= url('courses/' . rawurlencode($c['slug'])) ?>"><?= e($c['title']) ?></a></h3></article><?php endforeach ?></div><?php endif ?>
+<?php if ($albums): ?><div class="group"><h2>ผลงานนักศึกษา</h2><div class="g3"><?php foreach ($albums as $a) require ROOT . '/partials/album_card.php' ?></div></div><?php endif ?>
+<?php if ($works): ?><div class="group"><h2>ผลงานของครู</h2><?php foreach ($works as $w): ?><article class="item"><b><?= e(portfolio_period($w)) ?></b><div><h3><a href="<?= url('about') . '?' . e(http_build_query(['q' => $w['title'], 'cat' => $w['cat_slug']])) ?>#works"><?= e($w['title']) ?></a></h3><div class="meta"><?= e(implode(' · ', array_filter([$w['cat'], $w['organization']]))) ?></div></div></article><?php endforeach ?></div><?php endif ?>
+</div></section><?php endif ?>

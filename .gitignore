@@ -1,0 +1,7 @@
+config/config.php
+config/installed.lock
+storage/sessions/*
+uploads/*
+!uploads/.htaccess
+!storage/sessions/.gitkeep
+storage/backups/

@@ -1,0 +1,28 @@
+/* สีจากพานไหว้ครู: ดอกมะเขือ (plum) ดอกเข็ม (ixora) หญ้าแพรก (grass) เกสร (pollen) */
+@font-face{font-family:Anuphan;font-weight:500 600;font-display:swap;src:url(../fonts/anuphan-medium.woff2) format('woff2')}
+@font-face{font-family:Anuphan;font-weight:700;font-display:swap;src:url(../fonts/anuphan-bold.woff2) format('woff2')}
+@font-face{font-family:'Plex Thai';font-weight:400;font-display:swap;src:url(../fonts/ibmplexthai-regular.woff2) format('woff2')}
+@font-face{font-family:'Plex Thai';font-weight:600 700;font-display:swap;src:url(../fonts/ibmplexthai-bold.woff2) format('woff2')}
+:root{--plum:#3b1d5e;--plum2:#54307f;--ixora:#d93025;--grass:#1f6b45;--pollen:#ffc933;--ink:#231433;--soft:#655a70;--line:#ddd6e3;--wash:#f5f1f8;
+--head:Anuphan,'Leelawadee UI',Tahoma,sans-serif;--body:'Plex Thai','Leelawadee UI',Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 var(--body);overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--head);line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:700}h2{font-size:clamp(26px,3vw,36px);font-weight:700}h3{font-size:20px;font-weight:600}
+p{margin:0;max-width:68ch}a{color:inherit}img,svg{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--ixora);outline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:2px solid transparent;border-radius:8px;background:var(--plum);color:#fff;font-family:var(--head);font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--plum2)}.btn.sun{background:var(--pollen);color:var(--ink)}.btn.sun:hover{background:#ffd65f}
+.btn.line{background:transparent;border-color:currentColor;color:inherit}.btn.line:hover{background:rgb(127 100 150/.14)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.field{min-height:46px;padding:8px 14px;border:1.5px solid #8d7f9b;border-radius:8px;background:#fff;width:100%}
+.plum{--t:var(--plum);--on:#fff}.ixora{--t:var(--ixora);--on:#fff}.grass{--t:var(--grass);--on:#fff}.pollen{--t:var(--pollen);--on:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pre{white-space:pre-line}
+@media(prefers-reduced-motion:no-preference){a,button{transition:background .15s,color .15s}}
+.prose{font-size:18px;line-height:1.85}.prose>*{margin:0 0 1em;max-width:none}.prose h2{font-size:28px;margin-top:1.4em}.prose h3{font-size:22px;margin-top:1.2em}
+.prose :is(ul,ol){padding-left:1.5em}.prose blockquote{background:var(--wash);border-radius:8px;padding:16px 22px}.prose img{height:auto;border-radius:8px}
+.prose pre{background:var(--ink);color:#fff;border-radius:8px;padding:18px 20px;overflow-x:auto;font:15px/1.6 Consolas,'Courier New',monospace;white-space:pre}.prose code{font-family:Consolas,'Courier New',monospace}
+.prose table{border-collapse:collapse;display:block;overflow-x:auto}.prose :is(td,th){border:1px solid var(--line);padding:8px 14px;text-align:left;vertical-align:top}.prose th{background:var(--wash)}
+.prose hr{border:0;border-top:1px solid var(--line)}

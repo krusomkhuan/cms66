@@ -1,0 +1,13 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+# โฟลเดอร์ภายใน ห้ามเปิดผ่านเว็บ
+RewriteRule ^(app|config|database|docs|pages|partials|storage)(/|$) - [F,L,NC]
+RewriteRule ^\.(?!well-known) - [F,L]
+RewriteRule ^[^/]+\.(md|sql|log|lock|bak|zip)$ - [F,L,NC]
+
+# URL สั้นของหน้าบ้าน
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]

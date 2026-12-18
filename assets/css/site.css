@@ -1,0 +1,56 @@
+.band{padding-block:clamp(40px,6vw,80px)}.band,.top,footer{padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;padding:8px 14px}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;min-height:68px;column-gap:16px;flex-wrap:wrap}
+.brand{font:700 21px var(--head);text-decoration:none}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:9px 13px;border-radius:8px;text-decoration:none;font-family:var(--head);font-weight:500;font-size:16px;white-space:nowrap}
+nav a:hover{background:var(--wash)}nav a[aria-current]{background:var(--plum);color:#fff}
+.hero{background:var(--plum);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);min-height:min(640px,82vh);overflow:hidden}
+.hero>div{align-self:center;padding:48px 32px 48px max(5vw,16px,calc((100vw - 1240px)/2));display:grid;gap:20px}
+.hero p{font-size:19px;max-width:34ch}.hero svg{width:100%;height:100%}
+.sec{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.wash{background:var(--wash)}.sun.band{background:var(--pollen)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.course{background:var(--t);color:var(--on);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:14px}.course h3{font-size:24px}.course .btn{margin-top:auto;background:#fff;color:var(--ink)}
+.lead{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(16px,4vw,56px)}
+.meta{color:var(--soft);font-size:15px}
+.wit{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px}.wit div{padding:4px 28px;border-left:2px solid var(--ink)}
+.page{background:var(--plum);color:#fff}.page .in{display:grid;gap:12px}
+.find{display:flex;gap:10px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}.chips a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1.5px solid #8d7f9b;border-radius:8px;text-decoration:none}.chips a:hover{background:var(--wash)}.chips a[aria-current]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.group{margin-bottom:48px}.group h2{margin-bottom:16px;font-size:26px}
+.item{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:20px;padding:18px 0;border-top:1px solid var(--line)}.item>b{font-family:var(--head);font-size:18px;color:var(--ixora)}.item img{width:150px;border-radius:8px}
+.cert{display:grid;gap:4px;align-content:start}.cert .pic{display:block;background:var(--wash);border-radius:10px;overflow:hidden;margin-bottom:8px}.cert .pic img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.chan a{padding:36px 28px;display:grid;gap:8px;align-content:start;min-height:240px;background:var(--t);color:var(--on);text-decoration:none}.chan span{text-decoration:underline;text-underline-offset:4px}
+footer{background:var(--ink);color:#fff;padding-block:36px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}footer b{font:700 20px var(--head)}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.top .in{padding-block:8px;min-height:0}nav{margin-inline:-8px;width:calc(100% + 16px)}.hero{grid-template-columns:1fr}.hero>div{padding:36px 16px 20px}.g3,.wit,.lead{grid-template-columns:1fr}.wit{gap:20px}.item{grid-template-columns:1fr;gap:6px}}
+nav{scrollbar-width:none}@media(max-width:760px){nav a{padding:9px 10px;font-size:15px}}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px)}.split.one{grid-template-columns:minmax(0,720px)}
+.big{text-decoration:none;display:grid;gap:12px;align-content:start}.post{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;text-decoration:none;padding:16px 0;border-top:1px solid var(--line)}
+.big:hover h2,.post:hover h3{text-decoration:underline;text-underline-offset:4px}
+.art{background:var(--t);color:var(--on);border-radius:10px;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;grid-template-rows:minmax(0,1fr);align-self:start}.art.wide{aspect-ratio:16/9}.art svg{width:56%;height:70%}.art img{width:100%;height:100%;object-fit:cover}
+.list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin-top:14px}.chips.tight{margin-bottom:12px}.pages{display:flex;gap:14px;align-items:center;margin-top:28px}.pages a{font-size:inherit}
+.page .find{margin:6px 0 0;color:var(--ink);max-width:760px}
+.read{max-width:760px;margin:auto;display:grid;gap:22px}.read .intro{font-size:20px}.cover{width:100%;border-radius:10px}.preview{background:#fff3c9;text-align:center;padding:6px 16px;max-width:none}
+.video{position:relative;aspect-ratio:16/9;background:var(--t);border-radius:10px;overflow:hidden;display:grid;place-items:center}.video>*{grid-area:1/1}.video img,.video iframe{width:100%;height:100%;object-fit:cover;border:0}
+.dl{background:var(--wash);border-radius:10px;padding:22px 24px}.dl h2{font-size:24px;margin-bottom:8px}.dl>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.dl .btn{flex:none}
+@media(max-width:760px){.split,.list{grid-template-columns:1fr}.post{grid-template-columns:80px minmax(0,1fr);gap:14px}}
+.course h3 a{text-decoration:none}.course h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.page:is(.plum,.ixora,.grass){background:var(--t)}.btn.white{background:#fff;color:var(--ink)}.btn.white:hover{background:var(--wash)}.page .row{margin-top:10px}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.week section{display:grid;gap:10px;align-content:start}
+.slot{background:var(--t);color:var(--on);border-radius:10px;padding:14px 16px;display:grid;gap:4px;font-size:16px;line-height:1.5}.slot b{font-family:var(--head)}.slot a{text-underline-offset:3px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,5vw,64px)}.detail>:only-child{max-width:760px}.detail>div{display:grid;gap:20px;align-content:start}.detail .intro{font-size:19px}
+.times{background:var(--wash);border-radius:10px;padding:22px 24px;align-self:start}.times h2{font-size:24px}.times dl{margin:10px 0 16px}.times dl div{padding:10px 0;border-top:1px solid var(--line)}.times dt{font-weight:600}.times dd{margin:0}
+@media(max-width:900px){.detail{grid-template-columns:1fr}}@media(max-width:560px){.week .free{display:none}}
+.nw{white-space:nowrap}
+.album{text-decoration:none;display:grid;gap:4px;align-content:start}.album img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--wash);margin-bottom:8px}.album:hover h3{text-decoration:underline;text-underline-offset:4px}
+.reviews{columns:3 300px;column-gap:24px;margin-top:26px}.review{margin:0 0 24px;break-inside:avoid;background:#fff;border-radius:10px;padding:22px 24px;display:grid;gap:14px}.review blockquote{margin:0}.review figcaption{font-size:15px;line-height:1.5}.review b{font-family:var(--head);font-size:17px}
+.slim{padding-block:24px}.album-page{display:grid;gap:32px}.about{display:grid;gap:12px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}.shots figure{margin:0}.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--wash)}.shots figcaption{font-size:15px;margin-top:6px}.shots.one{grid-template-columns:minmax(0,960px)}.shots.one img{aspect-ratio:auto;height:auto}
+.viewer{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgb(25 12 38/.96);color:#fff}.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.viewer div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}.viewer img{width:100%;height:100%;object-fit:contain}.viewer p{margin:auto;text-align:center;flex:1}
+/* สีประจำแบรนด์ของช่องทางติดต่อ: LINE ใช้ตัวอักษรเข้มเพราะสีขาวบนเขียวนี้อ่านยาก */
+.chan .line{background:#06c755;color:#0b1f12}.chan .facebook{background:#0866ff;color:#fff}.chan .youtube{background:#f00;color:#fff}.chan .tiktok{background:#000;color:#fff}
+.chan .tiktok h2{text-shadow:-2px -1px 0 #25f4ee,2px 1px 0 #fe2c55}
+.chan a :is(p,span){font-size:19px;font-weight:700}
