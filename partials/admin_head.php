@@ -1,5 +1,5 @@
 <?php // ต้องกำหนด $title และ $user ก่อนเรียก
-$menu = ['index' => 'ภาพรวม', 'profile' => 'ประวัติและปรัชญา', 'portfolio' => 'ผลงานและเกียรติบัตร', 'textbooks' => 'ผลงานแต่งตำราเรียน', 'courses' => 'วิชาที่สอน', 'schedule' => 'ตารางสอน', 'posts' => 'คลังความรู้', 'albums' => 'ผลงานนักศึกษา', 'reviews' => 'รีวิว', 'comments' => 'คอมเมนต์', 'categories' => 'หมวดหมู่', 'media' => 'คลังไฟล์', 'social' => 'ช่องทางติดต่อ'];
+$menu = ['index' => 'ภาพรวม', 'profile' => 'ประวัติและปรัชญา', 'portfolio' => 'ผลงานและเกียรติบัตร', 'textbooks' => 'ผลงานแต่งตำราเรียน', 'systems' => 'ผลงานระบบที่พัฒนา', 'courses' => 'วิชาที่สอน', 'schedule' => 'ตารางสอน', 'posts' => 'คลังความรู้', 'albums' => 'ผลงานนักศึกษา', 'reviews' => 'รีวิว', 'comments' => 'คอมเมนต์', 'categories' => 'หมวดหมู่', 'media' => 'คลังไฟล์', 'social' => 'ช่องทางติดต่อ'];
 if ($user['role'] === 'owner') $menu += ['users' => 'ผู้ใช้', 'settings' => 'ตั้งค่า', 'backup' => 'สำรองข้อมูล', 'health' => 'ตรวจความพร้อม'];
 if ($wait = comments_waiting()) $menu['comments'] .= " ($wait)";
 $here = preg_replace('/_edit$/', '', basename($_SERVER['SCRIPT_NAME'], '.php'));

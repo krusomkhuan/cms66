@@ -1,5 +1,5 @@
 <?php
-$nav = ['' => 'หน้าแรก', 'about' => 'เกี่ยวกับครู', 'courses' => 'วิชาที่สอน', 'resources' => 'คลังความรู้', 'gallery' => 'ผลงานนักศึกษา', 'textbooks' => 'ผลงานแต่งตำราเรียน', 'contact' => 'ติดต่อ', 'search' => 'ค้นหา'];
+$nav = ['' => 'หน้าแรก', 'about' => 'เกี่ยวกับครู', 'courses' => 'วิชาที่สอน', 'resources' => 'คลังความรู้', 'gallery' => 'ผลงานนักศึกษา', 'textbooks' => 'ผลงานแต่งตำราเรียน', 'systems' => 'ผลงานระบบที่พัฒนา', 'contact' => 'ติดต่อ', 'search' => 'ค้นหา'];
 $meta = ($desc ?? '') ?: setting('tagline');
 $site = setting('site_name');
 $lms = setting('lms_base_url');

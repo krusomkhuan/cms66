@@ -4,7 +4,7 @@ $user = require_login();
 $title = 'ผลงานและเกียรติบัตร';
 if (is_post() && post('action') === 'delete') {
     $r = db_one('SELECT title FROM portfolio_items WHERE id = ?', [(int)post('id')]);
-    if ($r) { db_exec('DELETE FROM portfolio_items WHERE id = ?', [(int)post('id')]); flash("ลบ “{$r['title']}” แล้ว (ไฟล์แนบยังอยู่ในคลังไฟล์)"); }
+    if ($r) { if (works_ready()) foreach (['work_likes', 'work_comments'] as $t) db_exec("DELETE FROM $t WHERE item_id = ?", [(int)post('id')]); db_exec('DELETE FROM portfolio_items WHERE id = ?', [(int)post('id')]); flash("ลบ “{$r['title']}” แล้ว (ไฟล์แนบยังอยู่ในคลังไฟล์)"); }
     redirect('admin/portfolio.php');
 }
 $cats = db_all('SELECT id, name FROM portfolio_categories ORDER BY sort_order, id');

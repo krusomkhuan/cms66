@@ -70,3 +70,17 @@ function add_comment(int $id, string $name, string $body): ?string
     db_insert('work_comments', ['item_id' => $id, 'name' => $name, 'body' => $body, 'ip' => $ip]);
     return null;
 }
+
+// หมวด "ผลงานระบบที่พัฒนา": สร้างครั้งแรกพร้อมรายชื่อระบบตั้งต้น (เผยแพร่ ยังไม่มีลิงก์) ผู้ดูแลแก้ เพิ่มลิงก์ หรือเพิ่มระบบได้ภายหลัง
+// sort_order ตามลำดับรายชื่อ รายการที่เพิ่มจากหลังบ้านภายหลังได้ 0 จึงแสดงก่อน
+const SYSTEM_SEED = ['ระบบประเมินผลวิจัยในชั้นเรียน', 'ระบบจัดการคลิปวิดีโอ', 'ระบบประเมินผลและเก็บข้อมูลออนไลน์', 'ระบบ Docs Hub', 'ระบบ Prompt Hub',
+    'ระบบ Teach Hub', 'ระบบ Image Hub', 'ระบบ Tab Hub', 'ระบบ Project Hub', 'ระบบ Visit Hub', 'ระบบ Homeroom Hub', 'ระบบ Cert Hub', 'ระบบ PT-TES Hub',
+    'ระบบ LMS', 'ระบบ CMS', 'ระบบการลาออนไลน์'];
+function system_category(): int
+{
+    $id = db_value('SELECT id FROM portfolio_categories WHERE slug = ?', [SYSTEM_CAT]);
+    if ($id) return (int)$id;
+    $id = db_insert('portfolio_categories', ['name' => 'ผลงานระบบที่พัฒนา', 'slug' => SYSTEM_CAT, 'layout' => 'certificate', 'sort_order' => 1 + (int)db_value('SELECT MAX(sort_order) FROM portfolio_categories')]);
+    foreach (SYSTEM_SEED as $k => $t) db_insert('portfolio_items', ['category_id' => $id, 'title' => $t, 'status' => 'published', 'sort_order' => $k + 1]);
+    return $id;
+}

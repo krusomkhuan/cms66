@@ -1,4 +1,4 @@
-<section class="band page"><div class="in"><a href="<?= $r['cat_slug'] === TEXTBOOK_CAT ? url('textbooks') : url('about') . '#works' ?>"><?= e($r['cat']) ?></a><h1><?= e($r['title']) ?></h1><?php if ($r['organization']): ?><p><?= e($r['organization']) ?></p><?php endif ?></div></section>
+<section class="band page"><div class="in"><a href="<?= isset(PAGE_CATS[$r['cat_slug']]) ? url($r['cat_slug']) : url('about') . '#works' ?>"><?= e($r['cat']) ?></a><h1><?= e($r['title']) ?></h1><?php if ($r['organization']): ?><p><?= e($r['organization']) ?></p><?php endif ?></div></section>
 <section class="band"><div class="in work<?= $r['image'] ? '' : ' one' ?>">
 <?php if ($r['image']): ?><a class="pic" href="<?= media_url($r['file'] ?: $r['image']) ?>" target="_blank"><img src="<?= media_url($r['image']) ?>" alt="<?= e($r['alt_text'] ?: $r['title']) ?>"></a><?php endif ?>
 <div><?php if ($m = implode(' · ', array_filter([portfolio_period($r), $r['award_level'] !== 'none' ? AWARD_LEVELS[$r['award_level']] : '']))): ?><div class="meta"><?= e($m) ?></div><?php endif ?>

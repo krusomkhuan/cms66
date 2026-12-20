@@ -49,7 +49,7 @@ if (preg_match('~^works/([1-9]\d{0,8})(/like)?$~', $path, $m)) {
         http_response_code(422);
     }
     render('work', [
-        'current' => $r['cat_slug'] === TEXTBOOK_CAT ? 'textbooks' : 'about', 'title' => $r['title'], 'desc' => mb_strimwidth((string)$r['description'], 0, 160, '…'), 'cover' => $r['image'],
+        'current' => isset(PAGE_CATS[$r['cat_slug']]) ? $r['cat_slug'] : 'about', 'title' => $r['title'], 'desc' => mb_strimwidth((string)$r['description'], 0, 160, '…'), 'cover' => $r['image'],
         'r' => $r, 'error' => $error, 'name' => post('name'), 'body' => post('body'), 'sent' => get('sent') === '1' && !$error,
         'comments' => !works_ready() ? [] : db_all("SELECT name, body, created_at FROM work_comments WHERE item_id = ? AND status = 'published' ORDER BY id DESC LIMIT 200", [$id]),
     ]);
@@ -99,14 +99,14 @@ switch ($path) {
 
     case 'about':
         $q = mb_substr(get('q'), 0, 100); $cat = get('cat');
-        $w = ["p.status = 'published'", 'c.slug <> ?']; $p = [TEXTBOOK_CAT];
+        $w = ["p.status = 'published'", 'c.slug NOT IN (?, ?)']; $p = array_keys(PAGE_CATS);
         if ($q !== '') $w[] = portfolio_where($q, $p);
         if ($cat !== '') { $w[] = 'c.slug = ?'; $p[] = $cat; }
         $groups = [];
         foreach (db_all('SELECT p.*, c.name AS cat, c.layout, i.path AS image, i.alt_text, f.path AS file FROM portfolio_items p JOIN portfolio_categories c ON c.id = p.category_id LEFT JOIN media i ON i.id = p.image_id LEFT JOIN media f ON f.id = p.file_id WHERE ' . implode(' AND ', $w) . ' ORDER BY c.sort_order, c.id, p.start_date IS NULL, p.is_current DESC, p.start_date DESC, p.id DESC', $p) as $r) $groups[$r['cat']][] = $r;
         render('about', [
             'current' => 'about', 'title' => 'เกี่ยวกับครู', 'q' => $q, 'cat' => $cat, 'groups' => $groups,
-            'cats' => db_all("SELECT c.name, c.slug FROM portfolio_categories c WHERE c.slug <> ? AND EXISTS (SELECT 1 FROM portfolio_items p WHERE p.category_id = c.id AND p.status = 'published') ORDER BY c.sort_order, c.id", [TEXTBOOK_CAT]),
+            'cats' => db_all("SELECT c.name, c.slug FROM portfolio_categories c WHERE c.slug NOT IN (?, ?) AND EXISTS (SELECT 1 FROM portfolio_items p WHERE p.category_id = c.id AND p.status = 'published') ORDER BY c.sort_order, c.id", array_keys(PAGE_CATS)),
         ]);
         break;
 
@@ -114,6 +114,13 @@ switch ($path) {
         render('textbooks', [
             'current' => 'textbooks', 'title' => 'ผลงานแต่งตำราเรียน', 'desc' => 'ตำราและหนังสือเรียนที่แต่งหรือเรียบเรียงโดย ' . setting('site_name'),
             'books' => db_all("SELECT p.*, i.path AS image, i.alt_text, f.path AS file FROM portfolio_items p JOIN portfolio_categories c ON c.id = p.category_id LEFT JOIN media i ON i.id = p.image_id LEFT JOIN media f ON f.id = p.file_id WHERE p.status = 'published' AND c.slug = ? ORDER BY p.start_date IS NULL, p.start_date DESC, p.id DESC", [TEXTBOOK_CAT]),
+        ]);
+        break;
+
+    case 'systems':
+        render('systems', [
+            'current' => 'systems', 'title' => 'ผลงานระบบที่พัฒนา', 'desc' => 'ระบบสารสนเทศและเครื่องมือออนไลน์ที่พัฒนาโดย ' . setting('site_name'),
+            'items' => db_all("SELECT p.*, i.path AS image, i.alt_text, f.path AS file FROM portfolio_items p JOIN portfolio_categories c ON c.id = p.category_id LEFT JOIN media i ON i.id = p.image_id LEFT JOIN media f ON f.id = p.file_id WHERE p.status = 'published' AND c.slug = ? ORDER BY p.sort_order, p.start_date IS NULL, p.start_date DESC, p.id DESC", [SYSTEM_CAT]),
         ]);
         break;
 

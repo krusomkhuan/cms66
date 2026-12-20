@@ -37,19 +37,26 @@ function db_like(string $q): string { return '%' . addcslashes($q, '%_\\') . '%'
 
 // เว็บที่ติดตั้งหรือกู้คืนจากรุ่นเก่า: เพิ่มตารางใหม่จาก schema.sql ให้เองครั้งเดียว ไม่แตะข้อมูลเดิม
 // ถ้าเพิ่มไม่ได้ เว็บยังเปิดได้โดยไม่มีถูกใจ/คอมเมนต์ และหน้าคอมเมนต์ในหลังบ้านจะบอกสาเหตุและลองใหม่
+// หน้าบ้านลองครั้งเดียวต่อไฟล์นี้ 1 รุ่น จึงไม่เสียเวลาทุกครั้งที่มีคนเปิดเว็บ
 function db_upgrade(bool $retry = false): void
 {
-    if (works_ready() || (!$retry && setting('db_upgrade_error') !== '')) return;
+    $try = (string)filemtime(__FILE__);
+    if (works_ready() || (!$retry && setting('db_upgrade_try') === $try)) return;
     try {
         $sql = (string)@file_get_contents(ROOT . '/database/schema.sql');
         foreach (['work_likes', 'work_comments'] as $t) {
             if (!preg_match("/^CREATE TABLE ($t \\(.*?^\\)[^;]*);/ms", $sql, $m)) throw new RuntimeException("ไม่พบตาราง $t ใน database/schema.sql กรุณาอัปโหลดไฟล์รุ่นล่าสุด");
-            db()->query("CREATE TABLE IF NOT EXISTS {$m[1]}");
+            try { db()->query("CREATE TABLE IF NOT EXISTS {$m[1]}"); }
+            catch (mysqli_sql_exception $x) {
+                // ไฟล์ export ของ phpMyAdmin ไม่ระบุ ENGINE ให้ portfolio_items ตารางอาจเป็น MyISAM ซึ่งผูก FOREIGN KEY ไม่ได้ จึงสร้างแบบไม่ผูก
+                error_log((string)$x);
+                db()->query('CREATE TABLE IF NOT EXISTS ' . preg_replace('/,\s*CONSTRAINT fk_\w+ FOREIGN KEY[^\n]*/', '', $m[1]));
+            }
         }
         save_settings(['db_version' => '2', 'db_upgrade_error' => '']);
     } catch (RuntimeException $x) {
         error_log((string)$x);
-        save_settings(['db_upgrade_error' => $x->getMessage()]);
+        save_settings(['db_upgrade_error' => $x->getMessage(), 'db_upgrade_try' => $try]);
     }
 }
 function works_ready(): bool { return (int)setting('db_version') >= 2; }
